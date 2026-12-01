@@ -9,10 +9,12 @@ import java.time.LocalDateTime;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class IncidentTest {
+
     private Incident incident;
     private Organization organization;
     private User user;
 
+    // Körs före varje test och skapar nya objekt med testdata.
     @BeforeEach
     void setUp() {
         incident = new Incident();
@@ -34,16 +36,21 @@ public class IncidentTest {
         user.setRole(Role.CUSTOMER);
     }
 
+    // Kontrollerar att organisationen har rätt namn.
     @Test
     void shouldCreateOrganization() {
         assertEquals("Norrvik Fastigheter AB", organization.getName());
     }
 
+    // Kontrollerar att användaren tillhör rätt organisation.
     @Test
     void shouldBelongToOrganization() {
         assertEquals(organization.getId(), user.getOrganizationId());
     }
 
+    // Kontrollerar att incidenten har rätt ärendenummer,
+    // organisation, rapportör och status.
+    // Kontrollerar även att incidenten kan sakna handläggare.
     @Test
     void shouldCreateIncident() {
         assertEquals("INC-001", incident.getIncidentNumber());
@@ -53,6 +60,9 @@ public class IncidentTest {
         assertNull(incident.getAssignedHandler());
     }
 
+    // Tilldelar incidenten en handläggare, sätter hög prioritet
+    // och ändrar status till pågående.
+    // Kontrollerar att ändringarna har genomförts.
     @Test
     void shouldAssignHandler() {
         User handler = new User();
@@ -68,6 +78,9 @@ public class IncidentTest {
         assertEquals(IncidentStatus.IN_PROGRESS, incident.getStatus());
     }
 
+    // Stänger incidenten, beskriver hur den löstes
+    // och anger tidpunkten då den stängdes.
+    // Kontrollerar status och att lösning och sluttid finns.
     @Test
     void shouldCloseIncident() {
         incident.setStatus(IncidentStatus.IN_PROGRESS);
