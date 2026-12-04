@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import se.iths.erikthorell.sentinelbackend.entities.User;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
+public interface AppUserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
 }
