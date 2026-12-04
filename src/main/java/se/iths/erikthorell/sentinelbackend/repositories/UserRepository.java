@@ -8,5 +8,5 @@ import se.iths.erikthorell.sentinelbackend.entities.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    Optional<User> findByUsername(String username);
+    Optional<User> findByEmail(String email);
 }
