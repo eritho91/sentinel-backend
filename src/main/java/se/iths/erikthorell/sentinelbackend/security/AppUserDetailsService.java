@@ -26,7 +26,7 @@ public class AppUserDetailsService implements UserDetailsService {
             return org.springframework.security.core.userdetails.User
                     .withUsername(user.getEmail())
                     .password(user.getPasswordHash())
-                    .authorities(user.getRole().name())
+                    .authorities("ROLE_" + user.getRole().name())
                     .disabled(!Boolean.TRUE.equals(user.getActive()))
                     .build();
     }
