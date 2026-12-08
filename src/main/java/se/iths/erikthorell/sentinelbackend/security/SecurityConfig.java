@@ -30,6 +30,10 @@ public class SecurityConfig {
                 .passwordParameter("password")
                 .permitAll()
                 )
+                .webAuthn(webAuthn -> webAuthn
+                        .rpId("localhost")
+                        .allowedOrigins("https://localhost:8080")
+                )
         .logout(logout -> logout
                 .logoutUrl("/logout")
                 .invalidateHttpSession(true)
