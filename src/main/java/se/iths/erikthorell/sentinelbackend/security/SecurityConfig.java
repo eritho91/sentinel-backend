@@ -32,7 +32,7 @@ public class SecurityConfig {
                 )
                 .webAuthn(webAuthn -> webAuthn
                         .rpId("localhost")
-                        .allowedOrigins("https://localhost:8080")
+                        .allowedOrigins("http://localhost:8080")
                 )
         .logout(logout -> logout
                 .logoutUrl("/logout")
