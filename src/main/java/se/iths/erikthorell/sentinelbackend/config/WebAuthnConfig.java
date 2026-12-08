@@ -11,17 +11,17 @@ public class WebAuthnConfig {
 
     @Bean
     public JdbcPublicKeyCredentialUserEntityRepository
-    publicKeyCredentialUserEntityRepository(JdbcOperations jdbc){
+    publicKeyCredentialUserEntityRepository(JdbcOperations jdbcOperations){
 
-        return new JdbcPublicKeyCredentialUserEntityRepository(jdbc);
+        return new JdbcPublicKeyCredentialUserEntityRepository(jdbcOperations);
 
     }
 
     @Bean
     public JdbcUserCredentialRepository
-    userCredentialRepository(JdbcOperations jdbc){
+    userCredentialRepository(JdbcOperations jdbcOperations){
 
-        return new JdbcUserCredentialRepository(jdbc);
+        return new JdbcUserCredentialRepository(jdbcOperations);
 
     }
 }
