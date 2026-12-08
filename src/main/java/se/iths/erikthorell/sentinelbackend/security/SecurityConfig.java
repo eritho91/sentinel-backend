@@ -30,7 +30,7 @@ public class SecurityConfig {
                 .passwordParameter("password")
                 .permitAll()
                 )
-                .webAuthn(webAuthn -> webAuthn
+        .webAuthn(webAuthn -> webAuthn
                         .rpId("localhost")
                         .allowedOrigins("http://localhost:8080")
                 )
