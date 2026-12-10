@@ -24,10 +24,9 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
-                .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login").permitAll()
-                .anyRequest().authenticated()
-                )
+                .authorizeHttpRequests(
+                        req -> req.anyRequest()
+                                .authenticated())
         .formLogin(Customizer.withDefaults())
         .webAuthn(webAuthn -> webAuthn
                         .rpId("localhost")
