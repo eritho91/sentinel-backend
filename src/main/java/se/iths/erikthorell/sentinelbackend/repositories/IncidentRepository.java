@@ -8,8 +8,8 @@ import se.iths.erikthorell.sentinelbackend.entities.Incident;
 import java.util.Optional;
 
 @Repository
-public interface IncidentRepository extends JpaRepository<Incident, Integer> {
+public interface IncidentRepository extends JpaRepository<Incident, Long> {
 
     Optional<Incident> findbyIdAndOrganizationId(
-            Integer incidentId, Integer organizationId);
+            Long incidentId, Long organizationId);
 }
