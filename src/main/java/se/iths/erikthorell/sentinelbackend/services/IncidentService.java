@@ -29,6 +29,7 @@ public class IncidentService {
 
     public IncidentResponseDTO getIncidentById(Long id) {
 
+        // Get the currently authenticated user's email from the security context
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         String email = authentication.getName();
@@ -37,6 +38,7 @@ public class IncidentService {
                 .orElseThrow(() ->
                         new IllegalStateException("User with email " + email + " not found."));
 
+        //Handler can access all incidents
         Incident incident;
 
         if(currentUser.getRole() == Role.HANDLER) {
@@ -44,6 +46,7 @@ public class IncidentService {
                     .orElseThrow(() ->
                             new IllegalStateException("Incident with id " + id + " not found."));
         } else {
+            //User can only access incidents that belong to their organization
             if (currentUser.getOrganizationId() == null) {
                 throw new IllegalStateException("User with email " + email + " does not belong to any organization.");
             }
