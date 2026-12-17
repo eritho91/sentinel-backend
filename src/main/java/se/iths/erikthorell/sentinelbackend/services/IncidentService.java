@@ -13,6 +13,7 @@ import se.iths.erikthorell.sentinelbackend.repositories.AppUserRepository;
 import se.iths.erikthorell.sentinelbackend.repositories.IncidentRepository;
 import se.iths.erikthorell.sentinelbackend.repositories.OrganizationRepository;
 
+import java.util.NoSuchElementException;
 import java.util.UUID;
 import java.time.LocalDateTime;
 
@@ -52,7 +53,7 @@ public class IncidentService {
 
             incident = incidentRepository.findById(id)
                     .orElseThrow(() ->
-                            new IllegalStateException("Incident with id " + id + " not found."));
+                            new NoSuchElementException("Incident with id " + id + " not found."));
 
         } else {
 
@@ -62,7 +63,8 @@ public class IncidentService {
             }
             incident = incidentRepository.findbyIdAndOrganizationId(id, currentUser.getOrganizationId())
                     .orElseThrow(() ->
-                            new IllegalStateException("Incident with id " + id + " not found for organization with id " + currentUser.getOrganizationId() + "."));
+                            new NoSuchElementException(
+                                    "Incident with id " + id + " not found for organization with id " + currentUser.getOrganizationId() + "."));
         }
 
         return incidentMapper.mapToResponseDTO(incident);
@@ -85,7 +87,7 @@ public class IncidentService {
         Organization organization = organizationRepository
                 .findById(currentUser.getOrganizationId())
                 .orElseThrow(() ->
-                        new IllegalStateException("Organization with id " + currentUser.getOrganizationId() + " not found."));
+                        new NoSuchElementException("Organization with id " + currentUser.getOrganizationId() + " not found."));
 
     // Create new incident
     Incident incident = new Incident();
