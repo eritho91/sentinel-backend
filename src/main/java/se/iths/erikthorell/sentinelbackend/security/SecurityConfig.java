@@ -25,8 +25,13 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(
-                        req -> req.anyRequest()
-                                .authenticated())
+                        req -> req
+                                .requestMatchers(
+                                        "/swagger-ui/**",
+                                        "/swagger-ui.html",
+                                        "/v3/api-docs/**"
+                                ).permitAll()
+                                .anyRequest().authenticated())
         .formLogin(Customizer.withDefaults())
         .webAuthn(webAuthn -> webAuthn
                         .rpId("localhost")
