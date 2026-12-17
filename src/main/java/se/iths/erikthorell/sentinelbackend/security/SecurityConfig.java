@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.web.cors.CorsConfigurationSource;
 
 @Configuration
 @EnableWebSecurity
@@ -22,20 +23,29 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http,CorsConfigurationSource corsConfigurationSource) throws Exception {
 
         http
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
                 .authorizeHttpRequests(
                         req -> req
                                 .requestMatchers(
+                                        "/api/csrf",
                                         "/swagger-ui/**",
                                         "/swagger-ui.html",
                                         "/v3/api-docs/**"
                                 ).permitAll()
                                 .anyRequest().authenticated())
-        .formLogin(Customizer.withDefaults())
+        .formLogin(login -> login
+                .successHandler((request,response,authentication) ->
+                        response.setStatus(200))
+                .failureHandler((request,response,exception) ->
+                        response.setStatus(401))
+                .permitAll()
+
+        )
         .webAuthn(webAuthn -> webAuthn
                         .rpId("localhost")
                         .allowedOrigins("http://localhost:8080")
@@ -45,6 +55,8 @@ public class SecurityConfig {
                 .invalidateHttpSession(true)
                 .clearAuthentication(true)
                 .deleteCookies("JSESSIONID")
+                .logoutSuccessHandler((request, response, authentication) ->
+                        response.setStatus(200))
                 .permitAll()
         );
     return http.build();
