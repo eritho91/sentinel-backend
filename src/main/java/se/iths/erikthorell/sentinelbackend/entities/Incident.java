@@ -20,6 +20,8 @@ public class Incident {
     private Long id;
     private String incidentNumber;
     private String title;
+
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Enumerated(EnumType.STRING)
@@ -41,5 +43,7 @@ public class Incident {
     private User assignedHandler;
     private LocalDateTime createdAt;
     private LocalDateTime closedAt;
+
+    @Column(columnDefinition = "TEXT")
     private String resolution;
 }
