@@ -61,7 +61,7 @@ public class IncidentService {
             if (currentUser.getOrganizationId() == null) {
                 throw new IllegalStateException("User with email " + email + " does not belong to any organization.");
             }
-            incident = incidentRepository.findbyIdAndOrganizationId(id, currentUser.getOrganizationId())
+            incident = incidentRepository.findByIdAndOrganization_Id(id, currentUser.getOrganizationId())
                     .orElseThrow(() ->
                             new NoSuchElementException(
                                     "Incident with id " + id + " not found for organization with id " + currentUser.getOrganizationId() + "."));
